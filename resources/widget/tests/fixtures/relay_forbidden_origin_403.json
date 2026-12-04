@@ -1,0 +1,8 @@
+{
+    "relay": true,
+    "status": 403,
+    "retryAfter": false,
+    "body": {
+        "error": "forbidden_origin"
+    }
+}

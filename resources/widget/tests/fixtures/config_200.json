@@ -1,0 +1,12 @@
+{
+    "status": 200,
+    "retryAfter": false,
+    "body": {
+        "data": {
+            "locale": "ms",
+            "widget_enabled": true,
+            "pii_rules": [],
+            "breadcrumbs_enabled": false
+        }
+    }
+}

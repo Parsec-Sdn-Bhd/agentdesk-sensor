@@ -1,0 +1,8 @@
+{
+    "relay": true,
+    "status": 503,
+    "retryAfter": false,
+    "body": {
+        "error": "capture_failed"
+    }
+}

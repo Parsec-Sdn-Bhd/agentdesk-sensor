@@ -1,0 +1,11 @@
+{
+    "status": 401,
+    "retryAfter": false,
+    "body": {
+        "type": "urn:agentdesk:ingest:invalid_key",
+        "title": "Unauthorized",
+        "status": 401,
+        "detail": "The sensor key is not valid.",
+        "code": "invalid_key"
+    }
+}

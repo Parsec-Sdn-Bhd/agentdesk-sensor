@@ -1,0 +1,41 @@
+{
+    "name": "parsec/agentdesk-sensor",
+    "description": "AgentDesk sensor: captures exceptions in a client Laravel app, scrubs personal data on the client, hands the event to a sink.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://github.com/Parsec-Sdn-Bhd/agentdesk-sensor",
+    "keywords": [
+        "laravel",
+        "agentdesk",
+        "exceptions",
+        "error-monitoring",
+        "sensor"
+    ],
+    "authors": [
+        {
+            "name": "Parsec Sdn Bhd"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/Parsec-Sdn-Bhd/agentdesk-sensor/issues"
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "AgentDesk\\Sensor\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AgentDesk\\Sensor\\SensorServiceProvider"
+            ]
+        }
+    }
+}

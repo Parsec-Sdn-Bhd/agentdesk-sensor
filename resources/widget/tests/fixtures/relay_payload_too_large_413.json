@@ -1,0 +1,8 @@
+{
+    "relay": true,
+    "status": 413,
+    "retryAfter": false,
+    "body": {
+        "error": "payload_too_large"
+    }
+}

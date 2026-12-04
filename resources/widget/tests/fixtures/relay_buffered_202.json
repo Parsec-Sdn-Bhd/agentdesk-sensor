@@ -1,0 +1,10 @@
+{
+    "relay": true,
+    "status": 202,
+    "retryAfter": false,
+    "body": {
+        "data": {
+            "buffered": true
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "status": 426,
+    "retryAfter": false,
+    "body": {
+        "type": "urn:agentdesk:ingest:unsupported_contract_version",
+        "title": "Upgrade Required",
+        "status": 426,
+        "detail": "The contract version is not supported by this hub.",
+        "code": "unsupported_contract_version"
+    }
+}

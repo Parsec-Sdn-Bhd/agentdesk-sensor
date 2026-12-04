@@ -1,0 +1,8 @@
+{
+    "relay": true,
+    "status": 415,
+    "retryAfter": false,
+    "body": {
+        "error": "unsupported_media_type"
+    }
+}

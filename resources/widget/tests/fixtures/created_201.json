@@ -1,0 +1,9 @@
+{
+    "status": 201,
+    "retryAfter": false,
+    "body": {
+        "data": {
+            "reference": "ACME-0042"
+        }
+    }
+}

@@ -1,0 +1,11 @@
+{
+    "status": 413,
+    "retryAfter": false,
+    "body": {
+        "type": "urn:agentdesk:ingest:payload_too_large",
+        "title": "Content Too Large",
+        "status": 413,
+        "detail": "The request body is larger than this route accepts.",
+        "code": "payload_too_large"
+    }
+}

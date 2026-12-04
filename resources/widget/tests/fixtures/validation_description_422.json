@@ -1,0 +1,17 @@
+{
+    "status": 422,
+    "retryAfter": false,
+    "body": {
+        "type": "urn:agentdesk:ingest:malformed_payload",
+        "title": "Unprocessable Content",
+        "status": 422,
+        "detail": "The request body is not a valid ingest request.",
+        "code": "malformed_payload",
+        "errors": [
+            {
+                "field": "description",
+                "rule": "regex"
+            }
+        ]
+    }
+}

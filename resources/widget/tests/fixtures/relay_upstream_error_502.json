@@ -1,0 +1,8 @@
+{
+    "relay": true,
+    "status": 502,
+    "retryAfter": false,
+    "body": {
+        "error": "upstream_error"
+    }
+}
