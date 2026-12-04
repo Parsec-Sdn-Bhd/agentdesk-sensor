@@ -8,7 +8,7 @@ const KEYED = [
     'widget.w_report.region.panel', 'widget.w_report.region.confirmation', 'widget.w_report.region.degraded_ack', 'widget.w_report.state.default',
     'widget.w_report.state.validation', 'widget.w_report.state.submitting', 'widget.w_report.state.submitted', 'widget.w_report.state.hub_unreachable',
     'widget.w_report.action.submit', 'error.429.widget.rate_limited', 'error.500.generic.client',
-    // S12-003 PR 2 (G1, option A): the file control, and the refusals of the file the widget can show (the count one is unreachable here, one file only, and its sentence would be false) (the Errors table, 9.4.2's attachment keys).
+    // the file control, and the refusals of the file the widget can show (the count one is unreachable here, one file only, and its sentence would be false) (the Errors table, 9.4.2's attachment keys).
     'widget.w_report.action.add_screenshot', 'widget.w_report.action.remove_screenshot', 'widget.w_report.state.screenshot_added',
     'error.state.attachment.size', 'error.state.attachment.type', 'error.state.attachment.scrub_failed', 'error.state.attachment.empty',
 ];

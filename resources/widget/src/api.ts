@@ -9,7 +9,7 @@ export interface ReportInput {
     locale: Locale | null;
     clientSystemId: string | null;
     release: string | null;
-    /** The one file of the report (G1, option A), held in memory only: an image, or a text, log or csv. */
+    /** The one file of the report, held in memory only: an image, or a text, log or csv. */
     file?: File | null;
 }
 
@@ -17,7 +17,7 @@ export interface ReportInput {
 export const FILE_EXTENSIONS = ['jpg', 'png', 'gif', 'webp', 'txt', 'log', 'csv'] as const;
 export const FILE_MAX_BYTES = 10_485_760;
 
-/** The extension of a file name, lower case, or null; `jpeg` is read as `jpg` (DEC-P3-26, #704): the one place the alias lives in the panel. */
+/** The extension of a file name, lower case, or null; `jpeg` is read as `jpg`: the one place the alias lives in the panel. */
 export function extensionOf(name: string): string | null {
     const dot = name.lastIndexOf('.');
     const extension = dot < 0 ? null : name.slice(dot + 1).toLowerCase();
@@ -32,7 +32,7 @@ export const FILE_ACCEPT = [...FILE_EXTENSIONS, 'jpeg'] as const;
 export type FileRefusal = 'attachment_scrub_failed' | 'attachment_type_not_allowed' | 'attachment_too_large' | 'attachment_limit_exceeded' | 'attachment_empty';
 const FILE_REFUSALS: readonly string[] = ['attachment_scrub_failed', 'attachment_type_not_allowed', 'attachment_too_large', 'attachment_limit_exceeded', 'attachment_empty'];
 
-/** What the widget makes of the relay's answer. The relay passes the hub's status, `Retry-After` and body through (S9-008), plus its own 202 "buffered". */
+/** What the widget makes of the relay's answer. The relay passes the hub's status, `Retry-After` and body through, plus its own 202 "buffered". */
 export type Outcome =
     | { kind: 'submitted'; reference: string }
     | { kind: 'buffered' }
@@ -60,12 +60,12 @@ export function uuid(): string | null {
     }
 }
 
-/** A description is a description only with a visible character (spaces of any kind, zero-width characters and controls are none): AD-INT-01 AC3, as the hub's rule. */
+/** A description is a description only with a visible character (spaces of any kind, zero-width characters and controls are none), as the hub's rule. */
 export function hasVisibleCharacter(text: string): boolean {
     return /[^\s\p{Z}\p{Cc}\p{Cf}]/u.test(text);
 }
 
-/** The closed set of body keys the widget sends (no priority, status, mode, client or tenant: AD-INT-01-T12). */
+/** The closed set of body keys the widget sends (no priority, status, mode, client or tenant). */
 export function body(input: ReportInput): Record<string, string> {
     const out: Record<string, string> = { description: input.description };
     const email = input.contactEmail.trim();
@@ -91,7 +91,7 @@ export function body(input: ReportInput): Record<string, string> {
     return out;
 }
 
-/** How long the report may take before the widget gives up on it. NO document gives a figure (DEVIATION_LOG names it as chosen); a hung relay must not leave "Sending" on screen for ever. */
+/** How long the report may take before the widget gives up on it. NO document gives a figure; a hung relay must not leave "Sending" on screen for ever. */
 export const DEFAULT_TIMEOUT_MS = 10_000;
 
 /**
@@ -165,7 +165,7 @@ export async function send(endpoint: string, input: ReportInput, idempotencyKey:
     if (response.status === 429) {
         return { kind: 'rate_limited' };
     }
-    // The relay's own "the buffer refused it" (AD-INT-03-T04/T08): the report was NOT captured, and that is the one 5xx answered with the capture-failed sentence.
+    // The relay's own "the buffer refused it": the report was NOT captured, and that is the one 5xx answered with the capture-failed sentence.
     if (response.status === 503 && (json as { error?: unknown } | null)?.error === 'capture_failed') {
         return { kind: 'degraded' };
     }
@@ -182,7 +182,7 @@ export interface WidgetConfig {
 }
 
 /**
- * The client's starting point, relayed from the hub's `GET /ingest/v{n}/config` (S9-011): `{data: {locale, widget_enabled}}`. A GET with same-origin credentials, no body, no
+ * The client's starting point, relayed from the hub's `GET /ingest/v{n}/config`: `{data: {locale, widget_enabled}}`. A GET with same-origin credentials, no body, no
  * key. Anything else (a network failure, a timeout, a refusal, a body of another shape) is null: the caller renders the form in its fallback language, because the hub enforces
  * `widget_enabled` on submit and a configuration outage must not remove a working report form.
  */

@@ -6,7 +6,7 @@ namespace AgentDesk\Sensor\Widget;
 
 /**
  * What the relay lets a widget report carry as a file. The accepted-type set is ONE constant: {@see self::SCRUBBABLE}. A file is scrubbed on the client's server before
- * it leaves it (BUSINESS_FLOWS A2): text is cleaned of personal-data patterns, an image has its metadata stripped (G1, option A). Every other type the hub's policy admits (pdf, Office files, zip) holds
+ * it leaves it: text is cleaned of personal-data patterns, an image has its metadata stripped. Every other type the hub's policy admits (pdf, Office files, zip) holds
  * personal data neither can reach, so the relay refuses it with the scrub failure rather than send it unscrubbed (fail closed).
  */
 final class ReportFile
@@ -14,7 +14,7 @@ final class ReportFile
     /** Text the sensor's patterns can clean (`Scrubber::scrubFile`). */
     public const TEXT = ['txt', 'log', 'csv'];
 
-    /** Images whose metadata `ImageStripper` removes (the user's ruling G1, option A, 2026-10-16). */
+    /** Images whose metadata `ImageStripper` removes. */
     public const IMAGE = ['jpg', 'png', 'gif', 'webp'];
 
     /** The extensions the relay will scrub and forward: one file per report, text cleaned or an image stripped; everything else is refused. */

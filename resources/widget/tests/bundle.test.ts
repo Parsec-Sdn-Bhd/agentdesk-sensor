@@ -17,7 +17,7 @@ async function rebuilt(): Promise<string> {
 }
 
 describe('the committed bundle (packages/sensor/resources/dist/agentdesk-widget.js)', () => {
-    it('is under 40 KB gzipped (DEC-P5-47)', () => {
+    it('is under 40 KB gzipped', () => {
         const gz = gzipSync(committed()).length;
 
         expect(gz).toBeLessThan(40 * 1024);

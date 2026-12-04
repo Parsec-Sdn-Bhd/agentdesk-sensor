@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
 /**
- * Capture, scrub, deliver (flow A2). It never raises into the host. A scrub that fails on a value redacts that
+ * Capture, scrub, deliver. It never raises into the host. A scrub that fails on a value redacts that
  * value and the event is delivered (no rule may blind bug
  * detection); the redacted values are counted in `redacted_values`. An event that cannot be captured, encoded or delivered is
  * not delivered: the local `dropped_events` counter increments. Both counters reach the hub in the counts report. The event exists
@@ -31,7 +31,7 @@ final class Pipeline
 
     /**
      * The fields no client `value_pattern` rule reaches: the built-in floor still runs on them. `exception_class` is never scrubbed. The message is a LocalFingerprint input too, but it
-     * is the free-text channel a client's rule exists for, so the STORED message stays under the rules. What GROUPS the event is `message_basis`, a keyed digest of the floor-only scrub (S40-011, DEV 8430).
+     * is the free-text channel a client's rule exists for, so the STORED message stays under the rules. What GROUPS the event is `message_basis`, a keyed digest of the floor-only scrub.
      *
      * @return list<string>
      */
@@ -84,7 +84,7 @@ final class Pipeline
             $event[$field] = $this->field(fn (): mixed => in_array($field, self::structural(), true) ? $this->scrubber->scrubStructural($raw[$field]) : $this->scrubber->scrub($raw[$field]), $redacted, is_array($raw[$field]) ? [] : Scrubber::REDACTED);
         }
         if ($this->ring?->active() === true) {
-            // The setting is on for this request: the SQL shapes go through the built-in floor ONCE, joined, never through a client's rules (T05), and a failure drops the field, not the event.
+            // The setting is on for this request: the SQL shapes go through the built-in floor ONCE, joined, never through a client's rules, and a failure drops the field, not the event.
             $event['breadcrumbs'] = $this->field(fn (): array => $this->breadcrumbs(), $redacted, []);
             $event['environment'] = EnvironmentSnapshot::get();
         }

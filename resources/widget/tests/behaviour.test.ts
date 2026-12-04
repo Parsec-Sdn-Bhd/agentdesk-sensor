@@ -97,7 +97,7 @@ describe('what the widget sends', () => {
     });
 });
 
-describe('validation (AD-INT-01 AC3)', () => {
+describe('validation', () => {
     it.each([['empty', ''], ['spaces', '   '], ['newlines', '\n\n\t '], ['NBSP', '  '], ['zero-width', '​​﻿'], ['mixed', ' ​ \n']])('refuses %s inline, in the reporter\'s language, with no request', async (_name, text) => {
         const { calls } = stubFetch(created);
         const w = mountWidget({ locale: 'ms' });

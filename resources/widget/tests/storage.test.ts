@@ -30,7 +30,7 @@ afterEach(() => {
     Reflect.deleteProperty(window.navigator, 'serviceWorker');
 });
 
-describe('AD-INT-01 AC4 / T05: nothing persists beyond the session\'s display but the locale', () => {
+describe('nothing persists beyond the session\'s display but the locale', () => {
     it('after a report with a reference, the stores hold the locale key and nothing else, and nothing contains the report', async () => {
         const probe = instrument();
         stubFetch(() => responseOf(fixture('created_201')));

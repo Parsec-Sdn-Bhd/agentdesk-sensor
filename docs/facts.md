@@ -30,7 +30,7 @@ Off (the default): no listener is registered, nothing is written, nothing is sch
 
 ```json
 {
-  "sensor_version": "0.3.0",
+  "sensor_version": "0.3.1",
   "contract_version": 4,
   "payload_type": "facts",
   "document_id": "3f6a2c1e-8b4d-4e2a-9c7f-1a2b3c4d5e6f",
@@ -68,4 +68,4 @@ On sqlite every double-quoted token is `?`, so Laravel's quoted identifiers (`"u
 
 ## Sensor health (optional `health` object)
 
-When the sensor's own disk store cannot be used by the user running the scheduler (php-fpm and the scheduler as different users, S99-007), the facts document carries `"health": {"codes": ["store_foreign", "drain_stale"]}`. It is sent whenever the codes change (an empty list once on recovery) and on the daily document. The codes come from the closed list `drain_stale`, `store_foreign`, `store_missing`, `store_unwritable`, `windows_stuck`, sorted; the object has no other key, and the schema refuses anything else. No unix id, path or user name is ever in it. It is built in memory, not read from the store, so an unusable store can still report itself.
+When the sensor's own disk store cannot be used by the user running the scheduler (php-fpm and the scheduler as different users), the facts document carries `"health": {"codes": ["store_foreign", "drain_stale"]}`. It is sent whenever the codes change (an empty list once on recovery) and on the daily document. The codes come from the closed list `drain_stale`, `store_foreign`, `store_missing`, `store_unwritable`, `windows_stuck`, sorted; the object has no other key, and the schema refuses anything else. No unix id, path or user name is ever in it. It is built in memory, not read from the store, so an unusable store can still report itself.

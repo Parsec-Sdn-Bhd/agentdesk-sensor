@@ -10,7 +10,7 @@ use DateTimeZone;
 use Throwable;
 
 /**
- * The local ring buffer (A3): at most 10,000 events or 48 hours, whichever binds first, the
+ * The local ring buffer: at most 10,000 events or 48 hours, whichever binds first, the
  * oldest evicted first. It is transient send state only (AC3): an entry is the wire event the pipeline built and the time
  * it was buffered, nothing else.
  *

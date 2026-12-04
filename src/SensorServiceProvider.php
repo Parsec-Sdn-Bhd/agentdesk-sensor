@@ -135,7 +135,7 @@ final class SensorServiceProvider extends ServiceProvider
             );
         });
         $this->app->singleton(ConfigCache::class, fn ($app): ConfigCache => new ConfigCache($app->storagePath('agentdesk-sensor/widget-config.json'), fn (): float => microtime(true)));
-        // The closing buffer report (A3) needs a transport that can send it; a bound Transport that cannot sends events only.
+        // The closing buffer report needs a transport that can send it; a bound Transport that cannot sends events only.
         $this->app->singleton(Flusher::class, function ($app): Flusher {
             $buffer = $app->make(RingBuffer::class);
             $transport = $app->make(Transport::class);

@@ -7,7 +7,7 @@ namespace AgentDesk\Sensor\Buffer;
 use Closure;
 
 /**
- * A3's retry schedule: the base starts at 30 seconds, doubles and is capped at 5 minutes; jitter of up to
+ * The retry schedule: the base starts at 30 seconds, doubles and is capped at 5 minutes; jitter of up to
  * 20 % of the base is added on top, so a delay lies in [base, base x 1.2] and a capped delay reaches 360 seconds. The
  * random source is injected so a test can pin both ends of the range.
  */

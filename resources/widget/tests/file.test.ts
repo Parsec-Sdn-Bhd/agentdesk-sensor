@@ -6,7 +6,7 @@ import { LOCALE_KEY } from '../src/storage';
 import { fixture, mountWidget, responseOf, stubFetch, t, visibleStrings, type Mounted } from './support';
 
 /*
- * The file control of the report form (S12-003 PR 2; AD-INT-11, the user's ruling G1, option A): ONE file per report, an image or a text, log or csv. It is chosen, shown by name, removable, held in
+ * The file control of the report form: ONE file per report, an image or a text, log or csv. It is chosen, shown by name, removable, held in
  * memory only, sent as multipart `report` + `file` to the relay (which strips or scrubs it before it leaves the client's system), and a refusal is the approved sentence with everything the
  * reporter wrote kept (B-15). The widget decides nothing about the bytes.
  */
@@ -96,7 +96,7 @@ describe('the control', () => {
         expect(w.root.activeElement).toBe(w.root.getElementById('file'));
     });
 
-    it('accepts `.jpeg` in any case as a jpg (#704) and still refuses the neighbours of it', () => {
+    it('accepts `.jpeg` in any case as a jpg and still refuses the neighbours of it', () => {
         const w = mountWidget({ locale: 'en' });
 
         for (const name of ['photo.jpeg', 'PHOTO.JPEG', 'a.b.Jpeg']) {

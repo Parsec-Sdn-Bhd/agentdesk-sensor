@@ -8,7 +8,7 @@ use Closure;
 use Throwable;
 
 /**
- * The widget relay's write-ahead buffer (A3): reports the hub could not take, each acknowledged to the reporter as "received" and so a PROMISE.
+ * The widget relay's write-ahead buffer: reports the hub could not take, each acknowledged to the reporter as "received" and so a PROMISE.
  * Unlike the events ring it never evicts: a full buffer REFUSES the new report, because dropping an older one would break a promise already made.
  *
  * - One file per report in `entries/`, written under `add.lock` to `tmp/` and renamed into place (mode 0600 in a 0700 directory: it holds the reporter's words and

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Log;
 use Throwable;
 
 /**
- * Delivers the buffered widget reports to `POST /ingest/v{n}/tickets` (A3), oldest first, each with the Idempotency-Key it was acknowledged under, so a replay
+ * Delivers the buffered widget reports to `POST /ingest/v{n}/tickets`, oldest first, each with the Idempotency-Key it was acknowledged under, so a replay
  * after a lost answer returns the first reference and never a second ticket. It runs inside the Flusher's lock on every path of a flush, with its OWN schedule.
  *
  * Statuses, per report: 2xx delivered; 429 keeps THAT report (not before Retry-After, capped) and goes on to the next, so one reporter's bucket never holds the

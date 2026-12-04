@@ -1,7 +1,7 @@
 import type { Locale } from './copy';
 
 /**
- * The widget's ONLY storage write (AD-INT-01-T05: the only persisted client-side values are `client_system_id` and `locale`): the reporter's chosen
+ * The widget's ONLY storage write (the only persisted client-side values are `client_system_id` and `locale`): the reporter's chosen
  * language, `en` or `ms`, under one key. `client_system_id` comes from the host's init and is never stored. Storage may be absent or blocked: every call is guarded.
  */
 export const LOCALE_KEY = 'agentdesk.widget.locale';

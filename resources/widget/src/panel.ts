@@ -41,7 +41,7 @@ interface State {
     email: string;
     phase: Phase;
     reference: string | null;
-    /** The one file the reporter chose (G1, option A): held in memory only, never stored. */
+    /** The one file the reporter chose: held in memory only, never stored. */
     file: File | null;
     /** The sentence for a file that was refused here or by the relay; the file is kept for the reporter to remove (B-15 retains everything else). */
     fileProblem: CopyKey | null;

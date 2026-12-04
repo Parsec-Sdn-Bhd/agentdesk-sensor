@@ -24,7 +24,7 @@ const shown = (root: ShadowRoot): Locale | null => {
     return label === t('widget.w_report.action.submit', 'ms') ? 'ms' : label === t('widget.w_report.action.submit', 'en') ? 'en' : null;
 };
 
-describe('AD-INT-02 AC1: the initial language (the reporter\'s choice > the host\'s locale > the configuration\'s > English)', () => {
+describe('the initial language (the reporter\'s choice > the host\'s locale > the configuration\'s > English)', () => {
     const choices: Array<Locale | null> = [null, 'en', 'ms'];
     const hosts: Array<Locale | undefined> = [undefined, 'en', 'ms'];
     const configs: Array<Locale | null> = [null, 'en', 'ms'];

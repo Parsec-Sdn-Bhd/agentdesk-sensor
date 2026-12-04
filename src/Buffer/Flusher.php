@@ -266,7 +266,7 @@ final class Flusher
     }
 
     /**
-     * The buffer is empty: the closing report (A3), if a failure window or an eviction is owed one. An answer that
+     * The buffer is empty: the closing report, if a failure window or an eviction is owed one. An answer that
      * is not a delivery is routed as an events answer is: 426 halts, 401/403 alarm, the rest back off.
      */
     private function closeWindow(): void

@@ -6,7 +6,7 @@ use AgentDesk\Sensor\Widget\RelayController;
 use Illuminate\Support\Facades\Route;
 
 /*
- * The widget's relay (#443-B). No `web` group: no session, no CSRF token and no cookie of any kind (the reporter is anonymous); the host may add middleware (a throttle)
+ * The widget's relay. No `web` group: no session, no CSRF token and no cookie of any kind (the reporter is anonymous); the host may add middleware (a throttle)
  * through `agentdesk-sensor.widget.middleware`. The paths are the convention the widget's INTEGRATION_LOG contract proposes (`POST /agentdesk/report`, `GET /agentdesk/config`).
  */
 Route::prefix((string) config('agentdesk-sensor.widget.prefix'))

@@ -22,7 +22,7 @@ use Illuminate\Support\Str;
 use Throwable;
 
 /**
- * The widget's same-origin relay (ruled): `POST report` and `GET config` forward to the hub with the sensor key, `GET agentdesk-widget.js` serves the bundle.
+ * The widget's same-origin relay: `POST report` and `GET config` forward to the hub with the sensor key, `GET agentdesk-widget.js` serves the bundle.
  *
  * - The key lives in the transport and nowhere else: not in an answer, a header, a log line or the buffer. No log line or counter holds the description, the contact
  *   email, the address or the body, and no exception message is ever logged or returned.
@@ -30,7 +30,7 @@ use Throwable;
  * - The hub's 2xx and 4xx pass through (status, an integer `Retry-After`, the JSON body, no other header). A hub that is UNREACHABLE (no answer, 502, 503, 504) leaves the
  *   report in the buffer FIRST and only then answers `202 {data: {buffered: true}}`; if the buffer refuses, the answer is `503 {error: capture_failed}`, never a 202.
  *   Any other hub answer (500, a redirect) is a fixed `502 {error: upstream_error}`: the hub's body may hold internals and a deterministic fault must not be promised.
- * - A report WITH A FILE (`multipart/form-data`: the JSON in `report`, one `file`) is scrubbed HERE, on the client's server, before it leaves it (BUSINESS_FLOWS A2): the file is read from PHP's
+ * - A report WITH A FILE (`multipart/form-data`: the JSON in `report`, one `file`) is scrubbed HERE, on the client's server, before it leaves it: the file is read from PHP's
  *   temporary upload, scrubbed in memory ({@see Scrubber::scrubFile()}) and sent; it is never written to the buffer or to disk, and a hub that cannot be reached is `503 capture_failed` (the widget keeps the form),
  *   never a buffered report without its file. Only {@see ReportFile::SCRUBBABLE} types are accepted; any other whitelisted type, a file that is not text and any scrub failure is `attachment_scrub_failed`
  *   and nothing is sent. The caps are the relay's own: one file, 10 MB, a multipart body bound.
@@ -165,7 +165,7 @@ final class RelayController
             if ($bytes === false) {
                 throw new \RuntimeException('unreadable');
             }
-            // Text is cleaned of personal-data patterns; an image has its metadata stripped (G1, option A). A file that does neither is not sent.
+            // Text is cleaned of personal-data patterns; an image has its metadata stripped. A file that does neither is not sent.
             $scrubbed = in_array($extension, ReportFile::IMAGE, true) ? ImageStripper::strip($bytes, $extension) : app(Scrubber::class)->scrubFile($bytes);
         } catch (Throwable) {
             return $this->attachmentProblem('attachment_scrub_failed');

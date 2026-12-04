@@ -8,7 +8,7 @@ use AgentDesk\Sensor\Scrub\Scrubber;
 use AgentDesk\Sensor\Sensor;
 
 /**
- * The scrubbed event as the ingest contract's batch member (ARCHITECTURE.md §5.1, the hub's `ReceiveEventsRequest`).
+ * The scrubbed event as the ingest contract's batch member (the hub's `ReceiveEventsRequest`).
  * Closed shapes only: `request_context` is `{http_method, url_path, headers: [{name, value}], input: [{name, value}]}`,
  * because the hub refuses open arrays on its routes. The sensor-local `fingerprint` is dropped: the hub computes its
  * own and counts a supplied one.
@@ -64,7 +64,7 @@ final class EventEncoder
     }
 
     /**
-     * A batch envelope for a sender (S6-006): the sensor version and its events.
+     * A batch envelope for a sender: the sensor version and its events.
      *
      * @param  list<array<string, mixed>>  $events  already encoded
      * @return array{sensor_version: string, events: list<array<string, mixed>>}
