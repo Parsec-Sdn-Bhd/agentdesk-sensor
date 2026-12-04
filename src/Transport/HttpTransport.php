@@ -6,6 +6,7 @@ namespace AgentDesk\Sensor\Transport;
 
 use AgentDesk\Sensor\Contracts\AttachmentRelayTransport;
 use AgentDesk\Sensor\Contracts\FactsTransport;
+use AgentDesk\Sensor\Contracts\HandshakeTransport;
 use AgentDesk\Sensor\Contracts\MetricsTransport;
 use AgentDesk\Sensor\Contracts\RelayTransport;
 use AgentDesk\Sensor\Contracts\ReportTransport;
@@ -19,7 +20,7 @@ use Throwable;
  * answered: 2 seconds to connect (a hub that does not accept a connection is down for our purposes) and 5 seconds in
  * all (a batch of 100 events is small; a slower answer is retried).
  */
-final class HttpTransport implements AttachmentRelayTransport, FactsTransport, MetricsTransport, RelayTransport, ReportTransport, Transport
+final class HttpTransport implements AttachmentRelayTransport, FactsTransport, HandshakeTransport, MetricsTransport, RelayTransport, ReportTransport, Transport
 {
     public const CONNECT_TIMEOUT_SECONDS = 2;
 
@@ -70,6 +71,28 @@ final class HttpTransport implements AttachmentRelayTransport, FactsTransport, M
         }
 
         return $result;
+    }
+
+    /**
+     * `POST /ingest/v{n}/handshake`: the same key, headers, timeouts and 426 step-down as events. The body's `contract_version` is the path's major (the hub refuses a body that disagrees with its path),
+     * so each major tried is sent with its own.
+     */
+    public function handshake(string $sensorVersion): Result
+    {
+        $result = null;
+        foreach ($this->majors?->order() ?? [$this->contractMajor] as $major) {
+            $result = $this->requestOn($major, 'POST', 'handshake', ['sensor_version' => $sensorVersion, 'contract_version' => $major], []);
+            if ($result->status === 426) {
+                continue;
+            }
+            if ($result->status !== 0) {
+                $this->majors?->accepted($major);
+            }
+
+            return $result;
+        }
+
+        return $result ?? new Result(0);
     }
 
     public function report(array $report): Result

@@ -20,7 +20,9 @@ AGENTDESK_RELEASE=v1.4.2
 AGENTDESK_ENVIRONMENT=production
 ```
 
-and make sure the application's scheduler runs (`php artisan schedule:run` every minute, see below). The next uncaught exception is captured, scrubbed on your server and sent to AgentDesk. Every other key is optional and listed in the table that follows.
+then run `php artisan agentdesk-sensor:verify` once: it sends the handshake and one test event, which the hub's onboarding Verify step waits for (that event is marked as a test: it is stored but never becomes a ticket). It prints only status lines and exits non-zero, with a plain reason, if the hub cannot be reached or refuses the key.
+
+Also make sure the application's scheduler runs (`php artisan schedule:run` every minute, see below). The next uncaught exception is captured, scrubbed on your server and sent to AgentDesk. Every other key is optional and listed in the table that follows.
 
 Every setting (the installation's key is issued by the operator, `POST /sensors`):
 

@@ -18,6 +18,7 @@ use AgentDesk\Sensor\Console\DoctorCommand;
 use AgentDesk\Sensor\Console\FactsCommand;
 use AgentDesk\Sensor\Console\FlushCommand;
 use AgentDesk\Sensor\Console\SampleCommand;
+use AgentDesk\Sensor\Console\VerifyCommand;
 use AgentDesk\Sensor\Contracts\AttachmentRelayTransport;
 use AgentDesk\Sensor\Contracts\Counter;
 use AgentDesk\Sensor\Contracts\FactsTransport;
@@ -312,7 +313,7 @@ final class SensorServiceProvider extends ServiceProvider
     {
         try {
             if ($this->app->runningInConsole()) {
-                $this->commands([FlushCommand::class, SampleCommand::class, FactsCommand::class, DoctorCommand::class]);
+                $this->commands([FlushCommand::class, SampleCommand::class, FactsCommand::class, DoctorCommand::class, VerifyCommand::class]);
             }
             $this->bootMetrics();
             $this->bootBreadcrumbs();

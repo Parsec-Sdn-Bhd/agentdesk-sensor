@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- `php artisan agentdesk-sensor:verify`: sends the handshake and one test event (marked as a test: stored, never a ticket), so the hub's onboarding Verify step can complete. Run it once after setting the env keys.
+
 ## 0.3.1
 
 - Comment and documentation tidy; no behaviour change.
