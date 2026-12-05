@@ -80,7 +80,7 @@ export interface Mounted {
 }
 
 export function mountWidget(options: Partial<WidgetOptions> = {}): Mounted {
-    const handle = mount({ endpoint: '/agentdesk/report', clientSystemId: '0199d0a0-0000-7000-8000-00000000abcd', release: 'v2.14.3', ...options });
+    const handle = mount({ endpoint: '/runresq/report', clientSystemId: '0199d0a0-0000-7000-8000-00000000abcd', release: 'v2.14.3', ...options });
     const shadow = handle.element.shadowRoot as ShadowRoot;
     const m: Mounted = {
         handle,

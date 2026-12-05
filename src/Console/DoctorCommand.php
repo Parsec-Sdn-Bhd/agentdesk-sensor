@@ -2,31 +2,31 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Console;
+namespace RunResq\Sensor\Console;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Health\StoreHealth;
-use AgentDesk\Sensor\Health\StoreWatch;
 use Illuminate\Console\Command;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Health\StoreHealth;
+use RunResq\Sensor\Health\StoreWatch;
 use Throwable;
 
 /**
- * `agentdesk-sensor:doctor` (alias `agentdesk-sensor:status`): what this user can and cannot do with the sensor's disk store, and the one-line remedy for each problem. Run it AS THE SCHEDULER'S USER and as php-fpm's.
+ * `runresq-sensor:doctor` (alias `runresq-sensor:status`): what this user can and cannot do with the sensor's disk store, and the one-line remedy for each problem. Run it AS THE SCHEDULER'S USER and as php-fpm's.
  * It prints unix ids, modes and counts; it never prints a path under a private root, a file's content, the API key or the endpoint. Exit code 1 when a problem remains.
  */
 final class DoctorCommand extends Command
 {
-    protected $signature = 'agentdesk-sensor:doctor';
+    protected $signature = 'runresq-sensor:doctor';
 
-    protected $aliases = ['agentdesk-sensor:status'];
+    protected $aliases = ['runresq-sensor:status'];
 
-    protected $description = 'Check that this user can use the AgentDesk sensor disk store (php-fpm and the scheduler must share it)';
+    protected $description = 'Check that this user can use the RunRESQ sensor disk store (php-fpm and the scheduler must share it)';
 
     private const REMEDY = [
         'store_missing' => 'The sensor storage directory cannot be created: make storage/ writable by this user.',
         'store_unwritable' => 'A sensor directory is not writable by this user: run both php-fpm and the scheduler as the SAME user, or share a group (see docs/setup.md).',
         'store_foreign' => 'Another user owns files or directories this user cannot change (php-fpm and the scheduler run as different users): same user, or a shared group with a setgid 2770 directory and umask 0007 (docs/setup.md).',
-        'drain_stale' => 'Request windows are waiting and nothing has drained them for 30 minutes: is `schedule:run` running every minute, as a user that can write storage/agentdesk-sensor?',
+        'drain_stale' => 'Request windows are waiting and nothing has drained them for 30 minutes: is `schedule:run` running every minute, as a user that can write storage/runresq-sensor?',
         'windows_stuck' => 'Request windows older than three hours were not removed: the scheduler\'s user cannot delete what php-fpm wrote (docs/setup.md).',
     ];
 
@@ -34,7 +34,7 @@ final class DoctorCommand extends Command
     {
         try {
             $this->line('user id '.$health->uid().', '.PHP_SAPI.', PHP '.PHP_VERSION);
-            $this->line('sensor enabled: '.(config('agentdesk-sensor.enabled', true) ? 'yes' : 'no').'; keyed: '.(config('agentdesk-sensor.endpoint') && config('agentdesk-sensor.api_key') ? 'yes' : 'no').'; facts: '.(config('agentdesk-sensor.facts.enabled', false) ? 'on' : 'off'));
+            $this->line('sensor enabled: '.(config('runresq-sensor.enabled', true) ? 'yes' : 'no').'; keyed: '.(config('runresq-sensor.endpoint') && config('runresq-sensor.api_key') ? 'yes' : 'no').'; facts: '.(config('runresq-sensor.facts.enabled', false) ? 'on' : 'off'));
             $state = $health->inspect();
             foreach ($state['dirs'] as $name => $d) {
                 $this->line(sprintf('%-9s %s owner %s mode %s %s files %d%s', $name === '.' ? '(root)' : $name, $d['exists'] ? 'present' : 'absent ', $d['owner'] ?? '-', $d['mode'] ?? '-', $d['exists'] ? ($d['writable'] ? 'writable  ' : 'READ-ONLY ') : '          ', $d['files'], $d['oldest_age'] !== null ? ', oldest '.$d['oldest_age'].'s' : ''));

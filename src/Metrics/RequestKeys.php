@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /**
  * what a request rollup key may be, checked on the client before anything leaves it. A COPY of the hub's `RequestKeyRules` (the hub's drift test runs both over one corpus). The route is a

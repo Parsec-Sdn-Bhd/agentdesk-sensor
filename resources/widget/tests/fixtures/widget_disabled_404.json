@@ -2,7 +2,7 @@
     "status": 404,
     "retryAfter": false,
     "body": {
-        "type": "urn:agentdesk:ingest:not_found",
+        "type": "urn:runresq:ingest:not_found",
         "title": "Not Found",
         "status": 404,
         "detail": "The resource was not found.",

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
-use AgentDesk\Sensor\Buffer\RingBuffer;
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\FactsTransport;
-use AgentDesk\Sensor\Sensor;
 use Closure;
 use Illuminate\Support\Facades\Log;
+use RunResq\Sensor\Buffer\RingBuffer;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\FactsTransport;
+use RunResq\Sensor\Sensor;
 use Throwable;
 
 /**
@@ -58,7 +58,7 @@ final class FactsDrain
                 @unlink($this->pendingPath);
                 $this->counter->increment(self::REJECTED);
                 if (! $this->support->warned()) {
-                    Log::warning('AgentDesk sensor: the hub refused a facts document and it was dropped.');
+                    Log::warning('RunRESQ sensor: the hub refused a facts document and it was dropped.');
                 }
             } elseif ($status === 401) {
                 // A refused key: the shared halt rule (the flusher's) owns the stop; until it speaks keep the document and ask again in an hour, not every minute.

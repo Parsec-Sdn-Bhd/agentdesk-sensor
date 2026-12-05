@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics\Collectors;
+namespace RunResq\Sensor\Metrics\Collectors;
 
-use AgentDesk\Sensor\Metrics\Collector;
 use Illuminate\Support\Facades\DB;
+use RunResq\Sensor\Metrics\Collector;
 
 /** Three read-only statements on the host's default connection (no new credential). pgsql and mysql only; any other driver reports nothing. */
 final class DatabaseCollector implements Collector

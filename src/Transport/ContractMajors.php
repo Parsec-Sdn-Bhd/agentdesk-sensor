@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Transport;
+namespace RunResq\Sensor\Transport;
 
 use Closure;
 use Throwable;

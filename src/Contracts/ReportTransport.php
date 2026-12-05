@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Contracts;
+namespace RunResq\Sensor\Contracts;
 
-use AgentDesk\Sensor\Transport\Result;
+use RunResq\Sensor\Transport\Result;
 
 /** Sends the closing buffer report (`POST /ingest/v{n}/buffer-report`). Like Transport, it never throws: no answer is a Result with status 0. */
 interface ReportTransport

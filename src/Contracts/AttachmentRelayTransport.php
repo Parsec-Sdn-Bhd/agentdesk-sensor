@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Contracts;
+namespace RunResq\Sensor\Contracts;
 
-use AgentDesk\Sensor\Transport\Result;
+use RunResq\Sensor\Transport\Result;
 
 /**
  * The widget relay's report WITH one scrubbed file (`POST /ingest/v{n}/tickets`, multipart). Like the other transports it never throws: no answer is a Result with status 0. The

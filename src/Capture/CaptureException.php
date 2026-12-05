@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture;
+namespace RunResq\Sensor\Capture;
 
-use AgentDesk\Sensor\Scrub\Scrubber;
-use AgentDesk\Sensor\Sensor;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
 use Illuminate\Support\Carbon;
+use RunResq\Sensor\Scrub\Scrubber;
+use RunResq\Sensor\Sensor;
 use Throwable;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /**
  * The CLOSED list of metrics the sensor may send (sensor contract v4). A name outside it is refused by the schema, so a

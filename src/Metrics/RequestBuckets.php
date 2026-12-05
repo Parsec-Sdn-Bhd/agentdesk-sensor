@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /** the fixed, versioned latency bounds in ms. A COPY of the hub's `LatencyBuckets` (this package imports nothing from the hub); the hub's drift test asserts the two agree. */
 final class RequestBuckets

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture\Breadcrumbs;
+namespace RunResq\Sensor\Capture\Breadcrumbs;
 
 /**
  * A SQL statement as a SHAPE: every literal replaced by `?`, so no value an end user typed can be in it. Pure and bounded: the input is cut BEFORE any regex runs (a

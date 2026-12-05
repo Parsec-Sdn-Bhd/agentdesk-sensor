@@ -1,12 +1,12 @@
 {
-    "name": "parsec/agentdesk-sensor",
-    "description": "AgentDesk sensor: captures exceptions in a client Laravel app, scrubs personal data on the client, hands the event to a sink.",
+    "name": "parsec/runresq-sensor",
+    "description": "RunRESQ sensor: captures exceptions in a client Laravel app, scrubs personal data on the client, hands the event to a sink.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/Parsec-Sdn-Bhd/agentdesk-sensor",
+    "homepage": "https://github.com/Parsec-Sdn-Bhd/runresq-sensor",
     "keywords": [
         "laravel",
-        "agentdesk",
+        "runresq",
         "exceptions",
         "error-monitoring",
         "sensor"
@@ -17,7 +17,7 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/Parsec-Sdn-Bhd/agentdesk-sensor/issues"
+        "issues": "https://github.com/Parsec-Sdn-Bhd/runresq-sensor/issues"
     },
     "require": {
         "php": "^8.2",
@@ -28,13 +28,13 @@
     },
     "autoload": {
         "psr-4": {
-            "AgentDesk\\Sensor\\": "src/"
+            "RunResq\\Sensor\\": "src/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "AgentDesk\\Sensor\\SensorServiceProvider"
+                "RunResq\\Sensor\\SensorServiceProvider"
             ]
         }
     }

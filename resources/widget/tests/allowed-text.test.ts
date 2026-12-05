@@ -104,7 +104,7 @@ describe('allowedText: every string in every state is a CONTENT_COPY value, in b
         vi.resetModules();
         const { mount } = await import('../src/panel');
         const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-        const gaps = () => warn.mock.calls.filter((c) => c[0] === 'agentdesk.widget.missing_key').map((c) => c[1]);
+        const gaps = () => warn.mock.calls.filter((c) => c[0] === 'runresq.widget.missing_key').map((c) => c[1]);
         window.localStorage.setItem(LOCALE_KEY, 'ms');
 
         const first = mount({ endpoint: '/x' });

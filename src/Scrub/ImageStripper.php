@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Scrub;
+namespace RunResq\Sensor\Scrub;
 
-use AgentDesk\Sensor\Widget\ReportFile;
+use RunResq\Sensor\Widget\ReportFile;
 
 /**
  * Strips an image of everything but the image: jpg, png, gif and webp, by an ALLOW-LIST walk of the file's own segments or chunks. It does not

@@ -21,7 +21,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-const refusal = (code: string): Response => new Response(JSON.stringify({ type: `urn:agentdesk:ingest:${code}`, status: 422, code }), { status: 422, headers: { 'Content-Type': 'application/problem+json' } });
+const refusal = (code: string): Response => new Response(JSON.stringify({ type: `urn:runresq:ingest:${code}`, status: 422, code }), { status: 422, headers: { 'Content-Type': 'application/problem+json' } });
 
 function choose(w: Mounted, name: string, bytes: BlobPart[] = ['x'], type = ''): File {
     const input = w.root.getElementById('file') as HTMLInputElement;
@@ -224,7 +224,7 @@ describe('a refusal of the file by the relay or the hub', () => {
     }
 
     it('a 503 storage_unavailable is the generic failure sentence, never the code', async () => {
-        stubFetch(() => new Response(JSON.stringify({ type: 'urn:agentdesk:ingest:attachment_storage_unavailable', status: 503, code: 'attachment_storage_unavailable' }), { status: 503 }));
+        stubFetch(() => new Response(JSON.stringify({ type: 'urn:runresq:ingest:attachment_storage_unavailable', status: 503, code: 'attachment_storage_unavailable' }), { status: 503 }));
         const w = mountWidget({ locale: 'en' });
         w.type('It breaks');
         choose(w, 'screen.png');

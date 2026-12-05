@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Contracts;
+namespace RunResq\Sensor\Contracts;
 
-use AgentDesk\Sensor\Transport\Result;
+use RunResq\Sensor\Transport\Result;
 
 /** Sends one facts document (`POST /ingest/v4/facts`). It never throws: an unreachable hub is a Result with status 0. */
 interface FactsTransport

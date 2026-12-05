@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
 /**
  * A SQL statement as text with EVERY literal removed, for the slow-query fact. Input is the statement text only: the sensor never reads the values bound to a query, and a test scans this directory for the words that would.

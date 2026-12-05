@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture\Breadcrumbs;
+namespace RunResq\Sensor\Capture\Breadcrumbs;
 
 use Illuminate\Foundation\Application;
 

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
-use AgentDesk\Sensor\Buffer\RingBuffer;
 use Closure;
+use RunResq\Sensor\Buffer\RingBuffer;
 use Throwable;
 
 /**

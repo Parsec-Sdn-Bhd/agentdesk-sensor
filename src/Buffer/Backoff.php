@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Buffer;
+namespace RunResq\Sensor\Buffer;
 
 use Closure;
 

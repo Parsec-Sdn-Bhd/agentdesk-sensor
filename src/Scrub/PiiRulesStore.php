@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Scrub;
+namespace RunResq\Sensor\Scrub;
 
-use AgentDesk\Sensor\Contracts\RelayTransport;
+use RunResq\Sensor\Contracts\RelayTransport;
 use Throwable;
 
 /**

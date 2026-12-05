@@ -27,7 +27,7 @@ describe('what the widget sends', () => {
 
         expect(calls).toHaveLength(1);
         const [call] = calls;
-        expect(call?.url).toBe('/agentdesk/report');
+        expect(call?.url).toBe('/runresq/report');
         expect(call?.init.method).toBe('POST');
         expect(call?.init.credentials).toBe('same-origin');
         const headers = call?.init.headers as Record<string, string>;
@@ -257,28 +257,28 @@ describe('the host document', () => {
         const w = mountWidget();
 
         expect(document.head.innerHTML).toBe(before);
-        expect(document.body.querySelectorAll('[data-agentdesk-widget]')).toHaveLength(1);
+        expect(document.body.querySelectorAll('[data-runresq-widget]')).toHaveLength(1);
         expect(w.root.querySelector('style')).not.toBeNull();
         expect(document.body.querySelector('style, script, link')).toBeNull();
         w.handle.destroy();
-        expect(document.body.querySelector('[data-agentdesk-widget]')).toBeNull();
+        expect(document.body.querySelector('[data-runresq-widget]')).toBeNull();
     });
 
-    it('registers exactly one global, AgentDeskWidget.mount', async () => {
+    it('registers exactly one global, RunResqWidget.mount', async () => {
         const before = new Set(Object.keys(window));
         await import('../src/index');
         const added = Object.keys(window).filter((k) => !before.has(k));
 
-        expect(added).toEqual(['AgentDeskWidget']);
-        expect(Object.keys((window as unknown as { AgentDeskWidget: object }).AgentDeskWidget)).toEqual(['mount']);
+        expect(added).toEqual(['RunResqWidget']);
+        expect(Object.keys((window as unknown as { RunResqWidget: object }).RunResqWidget)).toEqual(['mount']);
     });
 
     it('makes no request but the one to its endpoint', async () => {
         const { calls } = stubFetch(created);
-        const w = mountWidget({ endpoint: 'https://shop.example/agentdesk/report' });
+        const w = mountWidget({ endpoint: 'https://shop.example/runresq/report' });
         w.type('It breaks');
         await w.submit();
 
-        expect(calls.map((c) => c.url)).toEqual(['https://shop.example/agentdesk/report']);
+        expect(calls.map((c) => c.url)).toEqual(['https://shop.example/runresq/report']);
     });
 });

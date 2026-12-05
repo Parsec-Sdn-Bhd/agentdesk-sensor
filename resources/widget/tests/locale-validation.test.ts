@@ -11,7 +11,7 @@ afterEach(() => {
     vi.restoreAllMocks();
 });
 
-const CONFIG = '/agentdesk/config';
+const CONFIG = '/runresq/config';
 const answer = (locale: unknown) => (): Response => new Response(JSON.stringify({ data: { locale, widget_enabled: true } }), { status: 200 });
 const INVALID: unknown[] = ['fr', 'EN', '', 7, 'ms '];
 const valid = (v: unknown): v is 'en' | 'ms' => v === 'en' || v === 'ms';

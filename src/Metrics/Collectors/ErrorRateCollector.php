@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics\Collectors;
+namespace RunResq\Sensor\Metrics\Collectors;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Metrics\Collector;
 use Closure;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Metrics\Collector;
 
 /** Captured errors per minute: the change in the capture counter since the last sample. The first sample has no baseline and reports nothing. */
 final class ErrorRateCollector implements Collector

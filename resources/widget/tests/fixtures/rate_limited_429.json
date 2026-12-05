@@ -2,7 +2,7 @@
     "status": 429,
     "retryAfter": true,
     "body": {
-        "type": "urn:agentdesk:ingest:rate_limited",
+        "type": "urn:runresq:ingest:rate_limited",
         "title": "Too Many Requests",
         "status": 429,
         "detail": "The installation is over its rate limit; retry after the interval in Retry-After.",

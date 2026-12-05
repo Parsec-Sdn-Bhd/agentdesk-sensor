@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Health\StoreAlarm;
 use Closure;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Health\StoreAlarm;
 
 /**
  * the request path's ONE write. It APPENDS one short line (`route TAB class TAB bucket`) to the file of the current 5-minute window: no batch, no read of the file, no scan of anything,

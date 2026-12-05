@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
 import { describe, expect, it } from 'vitest';
 
-const DIST = `${process.cwd()}/packages/sensor/resources/dist/agentdesk-widget.js`;
+const DIST = `${process.cwd()}/packages/sensor/resources/dist/runresq-widget.js`;
 const committed = (): string => readFileSync(DIST, 'utf8');
 
 async function rebuilt(): Promise<string> {
@@ -16,7 +16,7 @@ async function rebuilt(): Promise<string> {
     return (chunks[0] as unknown as { code: string }).code;
 }
 
-describe('the committed bundle (packages/sensor/resources/dist/agentdesk-widget.js)', () => {
+describe('the committed bundle (packages/sensor/resources/dist/runresq-widget.js)', () => {
     it('is under 40 KB gzipped', () => {
         const gz = gzipSync(committed()).length;
 
@@ -47,13 +47,13 @@ describe('the committed bundle (packages/sensor/resources/dist/agentdesk-widget.
 
         expect(code).not.toMatch(/indexedDB|caches\b|serviceWorker|sessionStorage|document\.cookie/);
         expect(code.match(/localStorage/g)?.length).toBeLessThanOrEqual(3);
-        expect(code).toContain('agentdesk.widget.locale');
+        expect(code).toContain('runresq.widget.locale');
     });
 
     it('registers one global and is an IIFE', () => {
         const code = committed();
 
-        expect(code).toMatch(/AgentDeskWidget/);
+        expect(code).toMatch(/RunResqWidget/);
         expect(code.trimStart().startsWith('(function')).toBe(true);
     });
 });

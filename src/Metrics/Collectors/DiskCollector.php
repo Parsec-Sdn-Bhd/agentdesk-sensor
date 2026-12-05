@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics\Collectors;
+namespace RunResq\Sensor\Metrics\Collectors;
 
-use AgentDesk\Sensor\Metrics\Collector;
+use RunResq\Sensor\Metrics\Collector;
 
 /** The configured mounts, each as `name => path`. The subject is the NAME, never the path. A mount that cannot be read is left out. */
 final class DiskCollector implements Collector

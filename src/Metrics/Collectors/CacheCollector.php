@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics\Collectors;
+namespace RunResq\Sensor\Metrics\Collectors;
 
-use AgentDesk\Sensor\Metrics\Collector;
 use Illuminate\Support\Facades\Cache;
+use RunResq\Sensor\Metrics\Collector;
 use Throwable;
 
 final class CacheCollector implements Collector
@@ -14,7 +14,7 @@ final class CacheCollector implements Collector
     {
         $started = hrtime(true);
         try {
-            $key = 'agentdesk-sensor:probe';
+            $key = 'runresq-sensor:probe';
             Cache::put($key, 'x', 60);
             $ok = Cache::get($key) === 'x';
         } catch (Throwable) {

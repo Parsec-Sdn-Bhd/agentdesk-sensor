@@ -13,7 +13,7 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-const CONFIG = '/agentdesk/config';
+const CONFIG = '/runresq/config';
 const configAnswer = (locale: Locale | null, enabled = true) => (): Response | Error =>
     locale === null ? new Error('config unreachable') : new Response(JSON.stringify({ data: { locale, widget_enabled: enabled } }), { status: 200 });
 
@@ -75,11 +75,11 @@ describe('the initial language (the reporter\'s choice > the host\'s locale > th
 describe('the configuration request', () => {
     it('is a GET, same-origin, with no body, no key and no idempotency key, to the host-named URL only', async () => {
         const { calls } = stubFetch(() => responseOf(fixture('config_200')));
-        const w = mountWidget({ configEndpoint: 'https://shop.example/agentdesk/config' });
+        const w = mountWidget({ configEndpoint: 'https://shop.example/runresq/config' });
 
         await w.handle.ready;
 
-        expect(calls.map((c) => c.url)).toEqual(['https://shop.example/agentdesk/config']);
+        expect(calls.map((c) => c.url)).toEqual(['https://shop.example/runresq/config']);
         const init = calls[0]?.init as RequestInit;
         expect([init.method, init.credentials, init.body]).toEqual(['GET', 'same-origin', undefined]);
         expect(Object.keys(init.headers as Record<string, string>)).toEqual(['Accept']);

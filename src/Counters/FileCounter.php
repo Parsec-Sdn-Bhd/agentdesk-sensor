@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Counters;
+namespace RunResq\Sensor\Counters;
 
-use AgentDesk\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\Counter;
 use Throwable;
 
 /**

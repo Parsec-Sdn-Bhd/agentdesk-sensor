@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
-use AgentDesk\Sensor\Health\StoreHealth;
-use AgentDesk\Sensor\Metrics\MetricBatch;
-use AgentDesk\Sensor\Sensor;
 use Closure;
+use RunResq\Sensor\Health\StoreHealth;
+use RunResq\Sensor\Metrics\MetricBatch;
+use RunResq\Sensor\Sensor;
 use Throwable;
 
 /**

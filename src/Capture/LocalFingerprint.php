@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture;
+namespace RunResq\Sensor\Capture;
 
 /**
  * The sensor's own fingerprint of an event: SHA-256 over the exception class, the normalised

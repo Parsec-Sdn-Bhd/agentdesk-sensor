@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture\Breadcrumbs;
+namespace RunResq\Sensor\Capture\Breadcrumbs;
 
 /**
  * The last SQL shapes of the current request or job, in memory, one per process, bounded on every add: at most MAX_ENTRIES shapes of MAX_BYTES each and MAX_TOTAL_BYTES together, the

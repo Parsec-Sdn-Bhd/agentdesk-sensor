@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics\Collectors;
+namespace RunResq\Sensor\Metrics\Collectors;
 
-use AgentDesk\Sensor\Metrics\Collector;
 use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Queue\Failed\CountableFailedJobProvider;
 use Illuminate\Support\Facades\DB;
+use RunResq\Sensor\Metrics\Collector;
 
 final class QueueCollector implements Collector
 {

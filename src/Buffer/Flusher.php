@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Buffer;
+namespace RunResq\Sensor\Buffer;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\RelayTransport;
-use AgentDesk\Sensor\Contracts\Transport;
-use AgentDesk\Sensor\Scrub\PiiRulesStore;
-use AgentDesk\Sensor\Sensor;
-use AgentDesk\Sensor\Transport\HttpTransport;
-use AgentDesk\Sensor\Wire\EventEncoder;
 use Closure;
 use Illuminate\Support\Facades\Log;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\RelayTransport;
+use RunResq\Sensor\Contracts\Transport;
+use RunResq\Sensor\Scrub\PiiRulesStore;
+use RunResq\Sensor\Sensor;
+use RunResq\Sensor\Transport\HttpTransport;
+use RunResq\Sensor\Wire\EventEncoder;
 use Throwable;
 
 /**
@@ -183,7 +183,7 @@ final class Flusher
                 return;
             } else {
                 if (in_array($status, [401, 403], true)) {
-                    $this->raise('unauthorized', 'AgentDesk sensor: the hub refused the API key (401/403); events are kept and retried.');
+                    $this->raise('unauthorized', 'RunRESQ sensor: the hub refused the API key (401/403); events are kept and retried.');
                 }
                 $this->backOff($result->retryAfter);
 
@@ -258,7 +258,7 @@ final class Flusher
     private function halt(): void
     {
         $this->count(self::UPGRADE_REQUIRED);
-        $this->raise('upgrade_required', 'AgentDesk sensor: the hub requires a newer contract (426); sending is stopped until the sensor package is upgraded.');
+        $this->raise('upgrade_required', 'RunRESQ sensor: the hub requires a newer contract (426); sending is stopped until the sensor package is upgraded.');
         $version = $this->version;
         $this->buffer->mutate(function (array &$meta) use ($version): void {
             $meta['halted_version'] = $version;
@@ -279,7 +279,7 @@ final class Flusher
             $this->halt();
         } else {
             if (in_array($result->status, [401, 403], true)) {
-                $this->raise('unauthorized', 'AgentDesk sensor: the hub refused the API key (401/403); events are kept and retried.');
+                $this->raise('unauthorized', 'RunRESQ sensor: the hub refused the API key (401/403); events are kept and retried.');
             }
             $this->backOff($result->retryAfter);
         }

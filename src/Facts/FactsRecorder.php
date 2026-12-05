@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Health\StoreAlarm;
 use Closure;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Health\StoreAlarm;
 use Throwable;
 
 /**

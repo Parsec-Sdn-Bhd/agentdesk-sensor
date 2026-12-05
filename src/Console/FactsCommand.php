@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Console;
+namespace RunResq\Sensor\Console;
 
-use AgentDesk\Sensor\Facts\FactsDrain;
-use AgentDesk\Sensor\Health\StoreWatch;
 use Illuminate\Console\Command;
+use RunResq\Sensor\Facts\FactsDrain;
+use RunResq\Sensor\Health\StoreWatch;
 use Throwable;
 
-/** `agentdesk-sensor:facts`: the scheduler's facts delivery (once a minute, only when `facts.enabled`); it never fails and writes nothing to the host's log. */
+/** `runresq-sensor:facts`: the scheduler's facts delivery (once a minute, only when `facts.enabled`); it never fails and writes nothing to the host's log. */
 final class FactsCommand extends Command
 {
-    protected $signature = 'agentdesk-sensor:facts';
+    protected $signature = 'runresq-sensor:facts';
 
-    protected $description = 'Send the next AgentDesk sensor facts document (jobs, outside services, slow queries) to the hub';
+    protected $description = 'Send the next RunRESQ sensor facts document (jobs, outside services, slow queries) to the hub';
 
     public function handle(): int
     {

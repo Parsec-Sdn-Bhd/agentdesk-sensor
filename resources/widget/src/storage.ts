@@ -4,7 +4,7 @@ import type { Locale } from './copy';
  * The widget's ONLY storage write (the only persisted client-side values are `client_system_id` and `locale`): the reporter's chosen
  * language, `en` or `ms`, under one key. `client_system_id` comes from the host's init and is never stored. Storage may be absent or blocked: every call is guarded.
  */
-export const LOCALE_KEY = 'agentdesk.widget.locale';
+export const LOCALE_KEY = 'runresq.widget.locale';
 
 /** The one test of a language, for every source (the persisted choice, the host's option, the configuration): only `en` and `ms` count, anything else is no value. */
 export function asLocale(value: unknown): Locale | null {

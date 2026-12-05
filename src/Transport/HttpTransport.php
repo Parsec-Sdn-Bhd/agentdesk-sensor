@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Transport;
+namespace RunResq\Sensor\Transport;
 
-use AgentDesk\Sensor\Contracts\AttachmentRelayTransport;
-use AgentDesk\Sensor\Contracts\FactsTransport;
-use AgentDesk\Sensor\Contracts\HandshakeTransport;
-use AgentDesk\Sensor\Contracts\MetricsTransport;
-use AgentDesk\Sensor\Contracts\RelayTransport;
-use AgentDesk\Sensor\Contracts\ReportTransport;
-use AgentDesk\Sensor\Contracts\Transport;
 use Illuminate\Support\Facades\Http;
+use RunResq\Sensor\Contracts\AttachmentRelayTransport;
+use RunResq\Sensor\Contracts\FactsTransport;
+use RunResq\Sensor\Contracts\HandshakeTransport;
+use RunResq\Sensor\Contracts\MetricsTransport;
+use RunResq\Sensor\Contracts\RelayTransport;
+use RunResq\Sensor\Contracts\ReportTransport;
+use RunResq\Sensor\Contracts\Transport;
 use Throwable;
 
 /**

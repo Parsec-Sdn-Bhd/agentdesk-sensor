@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Sinks;
+namespace RunResq\Sensor\Sinks;
 
-use AgentDesk\Sensor\Contracts\Sink;
+use RunResq\Sensor\Contracts\Sink;
 
 /** The default until a transport is installed: delivers nothing. */
 final class NullSink implements Sink

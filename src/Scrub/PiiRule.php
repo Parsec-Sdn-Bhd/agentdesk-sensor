@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Scrub;
+namespace RunResq\Sensor\Scrub;
 
 /**
  * One of a client's own PII scrub rules: `field_name` (a key-name fragment redacted like `password`) or `value_pattern` (a regular expression applied to every string). Rules ADD to the

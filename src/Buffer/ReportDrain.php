@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Buffer;
+namespace RunResq\Sensor\Buffer;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\RelayTransport;
-use AgentDesk\Sensor\Sensor;
-use AgentDesk\Sensor\Transport\HttpTransport;
 use Closure;
 use Illuminate\Contracts\Encryption\StringEncrypter;
 use Illuminate\Support\Facades\Log;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\RelayTransport;
+use RunResq\Sensor\Sensor;
+use RunResq\Sensor\Transport\HttpTransport;
 use Throwable;
 
 /**
@@ -95,7 +95,7 @@ final class ReportDrain
                 $this->buffer->retryNotBefore($entry['id'], ($this->clock)() + max(Backoff::START_SECONDS, min($result->retryAfter ?? 0, Backoff::CAP_SECONDS)));
             } elseif ($status === 426) {
                 $this->count('upgrade_required');
-                $this->raise('upgrade_required', 'AgentDesk sensor: the hub requires a newer contract (426); widget reports are kept until the package is upgraded.');
+                $this->raise('upgrade_required', 'RunRESQ sensor: the hub requires a newer contract (426); widget reports are kept until the package is upgraded.');
                 $version = $this->version;
                 $this->buffer->mutate(function (array &$meta) use ($version): void {
                     $meta['halted_version'] = $version;
@@ -108,7 +108,7 @@ final class ReportDrain
                 $this->count(self::DISCARDED);
             } else {
                 if (in_array($status, [401, 403], true)) {
-                    $this->raise('unauthorized', 'AgentDesk sensor: the hub refused the API key (401/403); widget reports are kept and retried.');
+                    $this->raise('unauthorized', 'RunRESQ sensor: the hub refused the API key (401/403); widget reports are kept and retried.');
                 }
                 $this->backOff($result->retryAfter);
 
@@ -136,7 +136,7 @@ final class ReportDrain
             $body['contact_email'] = app(StringEncrypter::class)->decryptString((string) $sealed);
         } catch (Throwable) {
             try {
-                Log::warning('agentdesk.relay.contact_email_unreadable', ['entry' => substr(hash('sha256', $entry['id']), 0, 12)]);
+                Log::warning('runresq.relay.contact_email_unreadable', ['entry' => substr(hash('sha256', $entry['id']), 0, 12)]);
             } catch (Throwable) {
                 // A log that cannot be written must not become the outage.
             }

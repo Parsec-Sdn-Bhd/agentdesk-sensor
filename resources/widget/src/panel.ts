@@ -89,14 +89,14 @@ export function text(key: CopyKey, locale: Locale): string {
     const id = `${locale}|${key}`;
     if (!reportedMissing.has(id)) {
         reportedMissing.add(id);
-        console.warn('agentdesk.widget.missing_key', { locale, string_key: key });
+        console.warn('runresq.widget.missing_key', { locale, string_key: key });
     }
 
     return entry.en;
 }
 
 export function mount(options: WidgetOptions): WidgetHandle {
-    const host = h('div', { 'data-agentdesk-widget': true });
+    const host = h('div', { 'data-runresq-widget': true });
     const root = host.attachShadow({ mode: 'open' });
     (options.target ?? document.body).append(host);
 

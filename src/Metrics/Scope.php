@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /** Where the sampler is running (host or container) and whether the database is on the same machine. Evidence only: /.dockerenv, cgroup, KUBERNETES_SERVICE_HOST, the DB host. */
 final class Scope

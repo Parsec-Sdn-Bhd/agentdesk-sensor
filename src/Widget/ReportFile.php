@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Widget;
+namespace RunResq\Sensor\Widget;
 
 /**
  * What the relay lets a widget report carry as a file. The accepted-type set is ONE constant: {@see self::SCRUBBABLE}. A file is scrubbed on the client's server before

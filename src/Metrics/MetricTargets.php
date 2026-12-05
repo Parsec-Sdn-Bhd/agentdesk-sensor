@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /**
  * The queues and mounts the sampler reads ("per queue", "per configured mount"). A name is an identifier, never a path, and

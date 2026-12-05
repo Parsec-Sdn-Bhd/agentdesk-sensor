@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture;
+namespace RunResq\Sensor\Capture;
 
-use AgentDesk\Sensor\Capture\Breadcrumbs\BreadcrumbRing;
-use AgentDesk\Sensor\Capture\Breadcrumbs\EnvironmentSnapshot;
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\Sink;
-use AgentDesk\Sensor\Scrub\Scrubber;
-use AgentDesk\Sensor\Wire\EventEncoder;
 use Illuminate\Http\Request;
+use RunResq\Sensor\Capture\Breadcrumbs\BreadcrumbRing;
+use RunResq\Sensor\Capture\Breadcrumbs\EnvironmentSnapshot;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\Sink;
+use RunResq\Sensor\Scrub\Scrubber;
+use RunResq\Sensor\Wire\EventEncoder;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Transport;
+namespace RunResq\Sensor\Transport;
 
 /** What one batch send came to: the HTTP status (0 when no response arrived), `Retry-After` in seconds, and a JSON body if there was one. */
 final class Result

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Wire;
+namespace RunResq\Sensor\Wire;
 
-use AgentDesk\Sensor\Scrub\Scrubber;
-use AgentDesk\Sensor\Sensor;
+use RunResq\Sensor\Scrub\Scrubber;
+use RunResq\Sensor\Sensor;
 
 /**
  * The scrubbed event as the ingest contract's batch member (the hub's `ReceiveEventsRequest`).

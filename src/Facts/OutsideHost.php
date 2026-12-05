@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
-use AgentDesk\Sensor\Metrics\RequestKeys;
+use RunResq\Sensor\Metrics\RequestKeys;
 
 /**
  * The only thing the sensor keeps of an outbound HTTP call's address: the lower-case host NAME. No scheme, port, userinfo, path or query; no IP literal (any form); a name that is internal or private by rule

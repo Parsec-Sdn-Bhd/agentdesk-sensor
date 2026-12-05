@@ -2,16 +2,8 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Widget;
+namespace RunResq\Sensor\Widget;
 
-use AgentDesk\Sensor\Buffer\ReportBuffer;
-use AgentDesk\Sensor\Buffer\RingBuffer;
-use AgentDesk\Sensor\Contracts\AttachmentRelayTransport;
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\RelayTransport;
-use AgentDesk\Sensor\Scrub\ImageStripper;
-use AgentDesk\Sensor\Scrub\Scrubber;
-use AgentDesk\Sensor\Transport\Result;
 use Illuminate\Contracts\Encryption\StringEncrypter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,10 +11,18 @@ use Illuminate\Http\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use RunResq\Sensor\Buffer\ReportBuffer;
+use RunResq\Sensor\Buffer\RingBuffer;
+use RunResq\Sensor\Contracts\AttachmentRelayTransport;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\RelayTransport;
+use RunResq\Sensor\Scrub\ImageStripper;
+use RunResq\Sensor\Scrub\Scrubber;
+use RunResq\Sensor\Transport\Result;
 use Throwable;
 
 /**
- * The widget's same-origin relay: `POST report` and `GET config` forward to the hub with the sensor key, `GET agentdesk-widget.js` serves the bundle.
+ * The widget's same-origin relay: `POST report` and `GET config` forward to the hub with the sensor key, `GET runresq-widget.js` serves the bundle.
  *
  * - The key lives in the transport and nowhere else: not in an answer, a header, a log line or the buffer. No log line or counter holds the description, the contact
  *   email, the address or the body, and no exception message is ever logged or returned.
@@ -191,7 +191,7 @@ final class RelayController
             'attachment_empty' => 'An attached file is empty.',
         ];
 
-        return $this->json(['type' => 'urn:agentdesk:ingest:'.$code, 'title' => 'Unprocessable Content', 'status' => 422, 'detail' => $details[$code], 'code' => $code], 422, [], 'application/problem+json');
+        return $this->json(['type' => 'urn:runresq:ingest:'.$code, 'title' => 'Unprocessable Content', 'status' => 422, 'detail' => $details[$code], 'code' => $code], 422, [], 'application/problem+json');
     }
 
     /** No file is ever buffered: the report with a file that could not be delivered is a 503 and the widget keeps the form (B-15). */
@@ -204,7 +204,7 @@ final class RelayController
         }
         if (self::$loggedAt === null || time() - self::$loggedAt >= self::LOG_EVERY_S) {
             self::$loggedAt = time();
-            Log::warning('agentdesk.relay.capture_failed', ['reason' => 'file_not_buffered', 'buffered' => $this->reports->count()]);
+            Log::warning('runresq.relay.capture_failed', ['reason' => 'file_not_buffered', 'buffered' => $this->reports->count()]);
         }
 
         return $this->error(503, 'capture_failed');
@@ -242,7 +242,7 @@ final class RelayController
         if (! $this->active()) {
             return $this->notFound();
         }
-        $path = __DIR__.'/../../resources/dist/agentdesk-widget.js';
+        $path = __DIR__.'/../../resources/dist/runresq-widget.js';
         $content = is_file($path) ? @file_get_contents($path) : false;
         if ($content === false) {
             return $this->notFound();
@@ -275,7 +275,7 @@ final class RelayController
 
     private function active(): bool
     {
-        return (bool) config('agentdesk-sensor.enabled', true) && (bool) config('agentdesk-sensor.endpoint') && (bool) config('agentdesk-sensor.api_key');
+        return (bool) config('runresq-sensor.enabled', true) && (bool) config('runresq-sensor.endpoint') && (bool) config('runresq-sensor.api_key');
     }
 
     /** @param  array<string, string>  $body */
@@ -313,7 +313,7 @@ final class RelayController
         }
         if (self::$loggedAt === null || time() - self::$loggedAt >= self::LOG_EVERY_S) {
             self::$loggedAt = time();
-            Log::warning('agentdesk.relay.capture_failed', ['reason' => $reason, 'buffered' => $this->reports->count()]);
+            Log::warning('runresq.relay.capture_failed', ['reason' => $reason, 'buffered' => $this->reports->count()]);
         }
 
         return $this->error(503, 'capture_failed');
@@ -374,7 +374,7 @@ final class RelayController
     private function problem(array $errors): JsonResponse
     {
         return $this->json([
-            'type' => 'urn:agentdesk:ingest:malformed_payload', 'title' => 'Unprocessable Content', 'status' => 422,
+            'type' => 'urn:runresq:ingest:malformed_payload', 'title' => 'Unprocessable Content', 'status' => 422,
             'detail' => 'The request body is not a valid ingest request.', 'code' => 'malformed_payload', 'errors' => $errors,
         ], 422, [], 'application/problem+json');
     }

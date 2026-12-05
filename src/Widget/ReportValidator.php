@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Widget;
+namespace RunResq\Sensor\Widget;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;

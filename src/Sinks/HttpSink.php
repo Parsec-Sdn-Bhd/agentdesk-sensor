@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Sinks;
+namespace RunResq\Sensor\Sinks;
 
-use AgentDesk\Sensor\Buffer\Flusher;
-use AgentDesk\Sensor\Buffer\RingBuffer;
-use AgentDesk\Sensor\Capture\Pipeline;
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\Sink;
 use Closure;
+use RunResq\Sensor\Buffer\Flusher;
+use RunResq\Sensor\Buffer\RingBuffer;
+use RunResq\Sensor\Capture\Pipeline;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\Sink;
 use Throwable;
 
 /**

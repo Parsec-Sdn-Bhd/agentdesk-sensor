@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Health;
+namespace RunResq\Sensor\Health;
 
-use AgentDesk\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\Counter;
 use Throwable;
 
 /** Run by the scheduled commands: check the store as this user, heal what is safe, count and say it ONCE an hour when something is wrong. Never throws. */

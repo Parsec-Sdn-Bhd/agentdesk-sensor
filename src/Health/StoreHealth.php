@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Health;
+namespace RunResq\Sensor\Health;
 
 use Closure;
 use Throwable;

@@ -71,7 +71,7 @@ describe('the bound covers the body read, not only the headers', () => {
 
     it('a configuration whose body never arrives is given up on at the timeout and the form renders in the fallback language', async () => {
         const { signals } = stallingBody(200);
-        const w = mountWidget({ configEndpoint: '/agentdesk/config', timeoutMs: 2000, locale: 'ms' });
+        const w = mountWidget({ configEndpoint: '/runresq/config', timeoutMs: 2000, locale: 'ms' });
         expect(w.root.childNodes.length).toBe(0);
 
         await vi.advanceTimersByTimeAsync(1999);

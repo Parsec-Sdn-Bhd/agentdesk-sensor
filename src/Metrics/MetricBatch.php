@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
-use AgentDesk\Sensor\Sensor;
+use RunResq\Sensor\Sensor;
 
 /** Builds the sensor contract v4 metrics body. A batch is minted once (its `batch_id` never changes) and resent unchanged. */
 final class MetricBatch

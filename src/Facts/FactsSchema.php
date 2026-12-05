@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Facts;
+namespace RunResq\Sensor\Facts;
 
-use AgentDesk\Sensor\Health\StoreHealth;
-use AgentDesk\Sensor\Metrics\RequestKeys;
+use RunResq\Sensor\Health\StoreHealth;
+use RunResq\Sensor\Metrics\RequestKeys;
 
 /**
  * THE allowlist of the facts document (`POST /ingest/v4/facts`): every key that may leave the client, on every level, in one place. Closed: an unknown key, a wrong type or an out-of-bound value makes the

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Buffer;
+namespace RunResq\Sensor\Buffer;
 
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\ReportTransport;
-use AgentDesk\Sensor\Transport\Result;
 use Illuminate\Support\Str;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\ReportTransport;
+use RunResq\Sensor\Transport\Result;
 use Throwable;
 
 /**

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Console;
+namespace RunResq\Sensor\Console;
 
-use AgentDesk\Sensor\Buffer\Flusher;
-use AgentDesk\Sensor\Contracts\MetricsTransport;
-use AgentDesk\Sensor\Contracts\Transport;
-use AgentDesk\Sensor\Facts\FactsRecorder;
-use AgentDesk\Sensor\Metrics\MetricDrain;
 use Illuminate\Console\Command;
+use RunResq\Sensor\Buffer\Flusher;
+use RunResq\Sensor\Contracts\MetricsTransport;
+use RunResq\Sensor\Contracts\Transport;
+use RunResq\Sensor\Facts\FactsRecorder;
+use RunResq\Sensor\Metrics\MetricDrain;
 
-/** `agentdesk-sensor:flush`: the scheduler's retry (once a minute), so buffered events leave without a new error to trigger it. */
+/** `runresq-sensor:flush`: the scheduler's retry (once a minute), so buffered events leave without a new error to trigger it. */
 final class FlushCommand extends Command
 {
-    protected $signature = 'agentdesk-sensor:flush';
+    protected $signature = 'runresq-sensor:flush';
 
-    protected $description = 'Send buffered AgentDesk sensor events to the hub when a retry is due';
+    protected $description = 'Send buffered RunRESQ sensor events to the hub when a retry is due';
 
     public function handle(Flusher $flusher): int
     {
@@ -27,8 +27,8 @@ final class FlushCommand extends Command
         }
 
         // Facts turned off: whatever they left on the disk goes (one is_dir while there is nothing to remove).
-        if (! (bool) config('agentdesk-sensor.facts.enabled', false) && is_dir(storage_path('agentdesk-sensor/facts'))) {
-            $this->laravel->make(FactsRecorder::class)->purge(storage_path('agentdesk-sensor/facts-pending.json'), storage_path('agentdesk-sensor/facts-support.json'));
+        if (! (bool) config('runresq-sensor.facts.enabled', false) && is_dir(storage_path('runresq-sensor/facts'))) {
+            $this->laravel->make(FactsRecorder::class)->purge(storage_path('runresq-sensor/facts-pending.json'), storage_path('runresq-sensor/facts-support.json'));
         }
 
         return self::SUCCESS;

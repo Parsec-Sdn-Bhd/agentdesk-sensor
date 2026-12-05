@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Contracts;
+namespace RunResq\Sensor\Contracts;
 
 /**
  * Where a scrubbed, wire-encoded event goes. The transport, ring buffer, backoff and drain implement this

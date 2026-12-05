@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Buffer;
+namespace RunResq\Sensor\Buffer;
 
-use AgentDesk\Sensor\Capture\Pipeline;
-use AgentDesk\Sensor\Contracts\Counter;
-use AgentDesk\Sensor\Contracts\ReportTransport;
-use AgentDesk\Sensor\Widget\RelayController;
 use Illuminate\Support\Str;
+use RunResq\Sensor\Capture\Pipeline;
+use RunResq\Sensor\Contracts\Counter;
+use RunResq\Sensor\Contracts\ReportTransport;
+use RunResq\Sensor\Widget\RelayController;
 use Throwable;
 
 /**

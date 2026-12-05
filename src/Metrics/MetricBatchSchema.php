@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Metrics;
+namespace RunResq\Sensor\Metrics;
 
 /**
  * The metrics body, as a pure function: what is wrong with it, or nothing. Closed on every level: an unknown key refuses the whole

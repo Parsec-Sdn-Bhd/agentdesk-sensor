@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AgentDesk\Sensor\Capture;
+namespace RunResq\Sensor\Capture;
 
-use AgentDesk\Sensor\Metrics\RequestKeys;
-use AgentDesk\Sensor\Metrics\RequestRecorder;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Route;
+use RunResq\Sensor\Metrics\RequestKeys;
+use RunResq\Sensor\Metrics\RequestRecorder;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
 
